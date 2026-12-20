@@ -17,6 +17,6 @@ Open the local URL printed by Vite.
 npm run build
 ```
 
-The app is a static HTML/CSS/JavaScript project powered by Vite. Mind maps are stored locally in the browser; Google sign-in and cloud sync use the existing Firebase project configuration.
+The app is a static HTML/CSS/JavaScript project powered by Vite. Mind maps are stored locally in the browser. Google sign-in and cloud sync use the existing Firebase project configuration.
 
-The meadow background artwork is currently loaded from the original hosted Memory app. Add a local copy under `public/resources/capybara-background.jpg` to make the repository fully self-contained.
+The meadow background artwork is currently loaded from the original hosted Memory app. A local copy can later be added at `public/resources/capybara-background.jpg` to make the repository fully self-contained.

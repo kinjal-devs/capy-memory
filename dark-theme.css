@@ -1,0 +1,132 @@
+/* Memory — restrained charcoal theme */
+:root {
+  color-scheme: dark;
+  --bg: #111315;
+  --panel: #191c20;
+  --line: #2b3036;
+  --text: #e7e9ec;
+  --muted: #9aa2ad;
+}
+html, body, .app-shell, .main-area, .editor, .dashboard {
+  background: #111315 !important;
+  color: #e7e9ec !important;
+}
+.sidebar, .topbar, .welcome-strip, .map-card, .idea-card,
+.editor-heading, .bottom-toolbar, .zoom-controls, .center-view,
+dialog, .definition-float {
+  background: #191c20 !important;
+  color: #e7e9ec !important;
+  border-color: #2b3036 !important;
+  box-shadow: none !important;
+}
+.sidebar { border-right: 1px solid #2b3036 !important; }
+.topbar, .editor-heading, .bottom-toolbar { border-color: #2b3036 !important; }
+.brand strong, .welcome-strip h1, .section-heading h2, .quick-ideas h3,
+.map-card strong, .idea-card b, .map-title-input,
+.breadcrumbs strong, .editor-heading h2, dialog h2, dialog label,
+.definition-float strong {
+  color: #edf0f3 !important;
+}
+.brand small, .side-label, .breadcrumbs, .welcome-strip p,
+.section-heading p, .map-card small, .idea-card small,
+.editor-heading p, .bottom-toolbar, .sidebar-bottom small,
+.dialog-top .eyebrow, .save-status {
+  color: #9aa3ae !important;
+}
+.brand-mark, .profile-dot, .card-icon {
+  background: #252d36 !important;
+  color: #a9c4df !important;
+  box-shadow: none !important;
+}
+.new-map-btn, .btn-primary {
+  background: #dce6ef !important;
+  color: #18212b !important;
+  border: 1px solid #dce6ef !important;
+  box-shadow: none !important;
+}
+.new-map-btn:hover, .btn-primary:hover {
+  background: #c8d7e5 !important;
+  color: #121a22 !important;
+}
+.btn, .tool-btn, .side-link, .map-list button,
+.map-card-rename, .bottom-toolbar button, .zoom-controls button,
+.center-view, .account-btn {
+  background: #202429 !important;
+  color: #c5cbd2 !important;
+  border: 1px solid #343b43 !important;
+  box-shadow: none !important;
+}
+.side-link.active, .side-link:hover, .map-list button:hover,
+.map-list button.selected, .btn:hover, .tool-btn:hover {
+  background: #29323b !important;
+  color: #e8f0f7 !important;
+  border-color: #465666 !important;
+}
+.map-card:hover, .idea-card:hover {
+  background: #20252a !important;
+  border-color: #465666 !important;
+}
+.idea-card > span, .account-btn { color: #a9c4df !important; }
+.sidebar-bottom { border-top: 1px solid #2b3036 !important; }
+.canvas-wrap {
+  background-color: #14171a !important;
+  background-image: radial-gradient(#30363d 0.8px, transparent 0.8px) !important;
+  background-size: 22px 22px !important;
+}
+.node {
+  background: #20252a !important;
+  color: #e4e8ed !important;
+  border: 1px solid #46515d !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2) !important;
+}
+.node:hover { background: #272e35 !important; border-color: #829bb3 !important; }
+.node.root {
+  background: #dce6ef !important;
+  color: #17212b !important;
+  border-color: #dce6ef !important;
+}
+.node.child-1, .node.child-2, .node.child-3, .node.child-4 {
+  background: #20252a !important;
+  color: #e4e8ed !important;
+  border-color: #46515d !important;
+}
+.node.selected { outline: 2px solid #91abc4 !important; outline-offset: 2px; }
+.connectors path, .connectors line { stroke: #596775 !important; }
+.zoom-controls, .center-view {
+  background: #202429 !important;
+  color: #dce3ea !important;
+  border-color: #343b43 !important;
+}
+dialog::backdrop { background: rgba(0,0,0,.68) !important; }
+dialog input:not([type="file"]), dialog textarea, dialog select,
+input, textarea, select {
+  background: #15191d !important;
+  color: #edf0f3 !important;
+  border: 1px solid #39424b !important;
+}
+dialog input::placeholder, dialog textarea::placeholder,
+input::placeholder, textarea::placeholder { color: #77818d !important; }
+dialog input:focus, dialog textarea:focus, select:focus {
+  outline: 3px solid rgba(145,171,196,.18) !important;
+  border-color: #829bb3 !important;
+  box-shadow: none !important;
+}
+.icon-close { color: #aeb7c1 !important; }
+.empty-state {
+  background: #191c20 !important;
+  border: 1px dashed #46515d !important;
+  color: #a5aeb8 !important;
+}
+.danger-tool { color: #e39a9a !important; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(145,171,196,.42) !important;
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .sidebar { background: #191c20 !important; }
+}
+@media (max-width: 620px) {
+  .topbar, .editor-heading { background: #191c20 !important; }
+}
