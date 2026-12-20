@@ -611,22 +611,70 @@ import {
         const icon = document.createElement('button');
         icon.type = 'button';
         icon.className = 'card-icon sticker-trigger';
-        icon.textContent = m.sticker || '＋';
-        icon.title = 'Choose a sticker';
+        const stickerOptions = [
+          { id: 'happy', label: 'Happy', src: 'stickers/happy.png' },
+          { id: 'surprised', label: 'Surprised', src: 'stickers/surprised.png' },
+          { id: 'confused', label: 'Confused', src: 'stickers/confused.png' },
+          { id: 'angry', label: 'Angry', src: 'stickers/angry.png' },
+          { id: 'sleepy', label: 'Sleepy', src: 'stickers/sleepy.png' },
+          { id: 'sparkly', label: 'Excited', src: 'stickers/sparkly.png' },
+          { id: 'approved', label: 'Approved', src: 'stickers/approved.png' },
+          { id: 'love', label: 'Love', src: 'stickers/love.png' },
+          { id: 'pointing', label: 'Pointing', src: 'stickers/pointing.png' },
+          { id: 'sneeze', label: 'Sneezing', src: 'stickers/sneeze.png' },
+          { id: 'grumpy', label: 'Grumpy', src: 'stickers/grumpy.png' },
+          { id: 'curious', label: 'Curious', src: 'stickers/curious.png' },
+          { id: 'snack-leaf', label: 'Snack time', src: 'stickers/snack-leaf.png' },
+          { id: 'snack-cookie', label: 'Cookie time', src: 'stickers/snack-cookie.png' },
+          { id: 'shy', label: 'Shy', src: 'stickers/shy.png' },
+          { id: 'cool', label: 'Cool', src: 'stickers/cool.png' },
+          { id: 'pout', label: 'Pouting', src: 'stickers/pout.png' },
+          { id: 'blossom', label: 'Blossom', src: 'stickers/blossom.png' },
+          { id: 'bedtime', label: 'Bedtime', src: 'stickers/bedtime.png' },
+          { id: 'goodbye', label: 'Goodbye', src: 'stickers/goodbye.png' }
+        ];
+        const renderCardSticker = () => {
+          icon.replaceChildren();
+          if (m.sticker) {
+            const chosen = stickerOptions.find(item => item.id === m.sticker);
+            if (chosen) {
+              const image = document.createElement('img');
+              image.src = chosen.src;
+              image.alt = chosen.label + ' capybara sticker';
+              image.className = 'card-sticker-image';
+              icon.appendChild(image);
+            } else {
+              icon.textContent = '＋';
+            }
+          } else {
+            icon.textContent = '＋';
+          }
+        };
+        renderCardSticker();
+        icon.title = 'Choose a capybara sticker';
         icon.setAttribute('aria-label', 'Choose sticker for ' + m.title);
         const stickerPicker = document.createElement('div');
         stickerPicker.className = 'sticker-picker';
-        stickerPicker.setAttribute('aria-label', 'Choose a map sticker');
-        const stickerOptions = ['🦫', '🐸', '🐻', '🐰', '🐱', '🐼', '🦊', '🐨', '🐢', '🌿', '🍄', '🌼', '🍓', '🍊', '☁️', '⭐', '🌙', '🎀', '🧸', '📚'];
+        stickerPicker.setAttribute('aria-label', 'Choose a capybara sticker');
+        const pickerHeading = document.createElement('div');
+        pickerHeading.className = 'sticker-picker-heading';
+        pickerHeading.textContent = 'Pick a capybara';
+        stickerPicker.appendChild(pickerHeading);
         stickerOptions.forEach(sticker => {
           const option = document.createElement('button');
           option.type = 'button';
-          option.className = 'sticker-option';
-          option.textContent = sticker;
-          option.setAttribute('aria-label', 'Use ' + sticker + ' sticker');
+          option.className = 'sticker-option' + (m.sticker === sticker.id ? ' selected' : '');
+          const image = document.createElement('img');
+          image.src = sticker.src;
+          image.alt = sticker.label;
+          image.loading = 'lazy';
+          option.appendChild(image);
+          option.title = sticker.label;
+          option.setAttribute('aria-label', 'Use ' + sticker.label + ' sticker');
           option.onclick = e => {
             e.stopPropagation();
-            m.sticker = sticker;
+            m.sticker = sticker.id;
+            renderCardSticker();
             m.updated = Date.now();
             save();
           };
@@ -640,6 +688,7 @@ import {
         clearSticker.onclick = e => {
           e.stopPropagation();
           delete m.sticker;
+          renderCardSticker();
           m.updated = Date.now();
           save();
         };
