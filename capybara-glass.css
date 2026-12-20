@@ -158,3 +158,69 @@ input, textarea, select, option {
   background-color: rgba(255, 252, 244, .82) !important;
   color: #493629 !important;
 }
+
+
+/* Custom map stickers */
+.map-card {
+  position: relative;
+}
+.map-card .sticker-trigger {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px !important;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+.map-card .sticker-trigger:hover {
+  transform: rotate(-6deg) scale(1.08);
+  background: rgba(255, 255, 255, .72) !important;
+}
+.sticker-picker {
+  position: absolute;
+  z-index: 30;
+  top: 62px;
+  left: 12px;
+  width: min(250px, calc(100% - 24px));
+  padding: 10px;
+  display: none;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 15px;
+  background: rgba(255, 249, 237, .94);
+  box-shadow: 0 12px 30px rgba(77,54,34,.2);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+.sticker-picker.is-open {
+  display: grid;
+}
+.sticker-picker .sticker-option {
+  min-width: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(116,91,65,.12);
+  border-radius: 9px;
+  background: rgba(255,255,255,.5);
+  color: #493629;
+  font-size: 19px;
+  cursor: pointer;
+}
+.sticker-picker .sticker-option:hover {
+  background: rgba(221,233,194,.85);
+  transform: scale(1.08);
+}
+.sticker-picker .sticker-clear {
+  font-size: 21px;
+  color: #9c5147;
+}
