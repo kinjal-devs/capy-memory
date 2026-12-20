@@ -608,9 +608,49 @@ import {
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', 'Open ' + m.title);
-        const icon = document.createElement('span');
-        icon.className = 'card-icon';
-        icon.textContent = '✳';
+        const icon = document.createElement('button');
+        icon.type = 'button';
+        icon.className = 'card-icon sticker-trigger';
+        icon.textContent = m.sticker || '＋';
+        icon.title = 'Choose a sticker';
+        icon.setAttribute('aria-label', 'Choose sticker for ' + m.title);
+        const stickerPicker = document.createElement('div');
+        stickerPicker.className = 'sticker-picker';
+        stickerPicker.setAttribute('aria-label', 'Choose a map sticker');
+        const stickerOptions = ['🦫', '🐸', '🐻', '🐰', '🐱', '🐼', '🦊', '🐨', '🐢', '🌿', '🍄', '🌼', '🍓', '🍊', '☁️', '⭐', '🌙', '🎀', '🧸', '📚'];
+        stickerOptions.forEach(sticker => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'sticker-option';
+          option.textContent = sticker;
+          option.setAttribute('aria-label', 'Use ' + sticker + ' sticker');
+          option.onclick = e => {
+            e.stopPropagation();
+            m.sticker = sticker;
+            m.updated = Date.now();
+            save();
+          };
+          stickerPicker.appendChild(option);
+        });
+        const clearSticker = document.createElement('button');
+        clearSticker.type = 'button';
+        clearSticker.className = 'sticker-option sticker-clear';
+        clearSticker.textContent = '×';
+        clearSticker.title = 'Remove sticker';
+        clearSticker.onclick = e => {
+          e.stopPropagation();
+          delete m.sticker;
+          m.updated = Date.now();
+          save();
+        };
+        stickerPicker.appendChild(clearSticker);
+        icon.onclick = e => {
+          e.stopPropagation();
+          document.querySelectorAll('.sticker-picker.is-open').forEach(p => {
+            if (p !== stickerPicker) p.classList.remove('is-open');
+          });
+          stickerPicker.classList.toggle('is-open');
+        };
         const info = document.createElement('span'),
           title = document.createElement('strong'),
           meta = document.createElement('small');
@@ -632,7 +672,7 @@ import {
           renameMap(m.id);
         };
         actions.append(rename);
-        card.append(icon, info, actions);
+        card.append(icon, stickerPicker, info, actions);
         card.onclick = () => openMap(m.id);
         card.onkeydown = e => {
           if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
