@@ -249,3 +249,9 @@ input, textarea, select, option {
   color: #9c5147;
   font-size: 13px;
 }
+
+
+/* Keep the welcome/create-map panel hidden while a map is open. */
+#welcomeStrip[hidden] {
+  display: none !important;
+}
