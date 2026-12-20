@@ -10,11 +10,10 @@
   --cm-shadow: 0 8px 24px rgba(79, 57, 36, .08);
 }
 html, body {
-  background: #f6efe3 !important;
   color: var(--cm-ink) !important;
 }
 body { font-family: "DM Sans", Inter, system-ui, sans-serif !important; }
-.app-shell, .main-area { background: #f6efe3 !important; }
+.app-shell, .main-area { background: transparent !important; }
 .topbar {
   height: 62px !important;
   padding: 0 22px !important;
@@ -40,7 +39,7 @@ body { font-family: "DM Sans", Inter, system-ui, sans-serif !important; }
 .editor {
   height: calc(100dvh - 62px) !important;
   min-height: 0 !important;
-  background: #f6efe3 !important;
+  background: transparent !important;
   gap: 0 !important;
 }
 .editor-heading {
@@ -98,15 +97,15 @@ body { font-family: "DM Sans", Inter, system-ui, sans-serif !important; }
 .canvas-wrap {
   flex: 1 1 auto !important;
   min-height: 0 !important;
-  background: #f5efe4 !important;
+  background: rgba(255, 249, 237, .34) !important;
   background-image:
     radial-gradient(rgba(139,119,91,.20) .8px, transparent .8px) !important;
   background-size: 24px 24px !important;
   border: 0 !important;
   border-bottom: 1px solid var(--cm-line) !important;
   border-radius: 0 !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
 }
 .node {
   min-height: 48px !important;
