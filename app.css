@@ -4428,3 +4428,111 @@ dialog input:not([type="file"]), dialog textarea, input, textarea, select {
     min-height: 40px !important;
   }
 }
+
+/* Verified mobile corrections: keep the welcome card inset, expose editor tools,
+   and use the warm paper palette throughout Study Mode's definition editor. */
+@media (max-width: 620px) {
+  #welcomeStrip.welcome-strip {
+    display: flex !important;
+    width: calc(100% - 28px) !important;
+    max-width: calc(100% - 28px) !important;
+    min-width: 0 !important;
+    margin: 12px 14px 0 !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  #welcomeStrip.welcome-strip > div {
+    min-width: 0 !important;
+  }
+
+  .editor-heading .editor-actions {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .editor-heading .editor-menu-toggle {
+    display: none !important;
+  }
+
+  .editor-heading #editorTools,
+  .editor-heading #editorTools.menu-open {
+    display: grid !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .editor-heading #editorTools .tool-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 6px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    font-size: 11px !important;
+  }
+
+  /* Study Mode is the full-screen definition/notes editor. */
+  dialog.study-dialog {
+    background: #f7f0e4 !important;
+    color: #49382b !important;
+  }
+
+  .study-dialog .study-slide,
+  .study-dialog .study-slide-content,
+  .study-dialog .study-slide-editor,
+  .study-dialog .study-table-editor {
+    background: #fffaf2 !important;
+    color: #49382b !important;
+    border-color: #e5d8c5 !important;
+  }
+
+  .study-dialog .study-slide {
+    border: 1px solid #e8dccb !important;
+    border-radius: 18px !important;
+    padding: 18px !important;
+    box-shadow: 0 8px 26px rgba(65, 47, 30, .08) !important;
+  }
+
+  .study-dialog .study-slide-editor {
+    min-height: 42vh !important;
+    max-height: 58vh !important;
+    color-scheme: light !important;
+    font: 15px/1.65 "DM Sans", sans-serif !important;
+  }
+
+  .study-dialog .study-slide-editor::placeholder {
+    color: #9a8774 !important;
+    opacity: 1 !important;
+  }
+
+  .study-dialog .study-controls {
+    background: #f7f0e4 !important;
+    border-top: 1px solid #e5d8c5 !important;
+  }
+
+  .study-dialog .study-controls button,
+  .study-dialog .study-section-select,
+  .study-dialog .study-table-editor input,
+  .study-dialog .study-table-editor textarea {
+    background: #fffdf8 !important;
+    color: #49382b !important;
+    border: 1px solid #e5d8c5 !important;
+    color-scheme: light !important;
+  }
+}
