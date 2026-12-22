@@ -4433,7 +4433,6 @@ dialog input:not([type="file"]), dialog textarea, input, textarea, select {
    and use the warm paper palette throughout Study Mode's definition editor. */
 @media (max-width: 620px) {
   #welcomeStrip.welcome-strip {
-    display: flex !important;
     width: calc(100% - 28px) !important;
     max-width: calc(100% - 28px) !important;
     min-width: 0 !important;
@@ -4578,4 +4577,10 @@ dialog input:not([type="file"]), dialog textarea, input, textarea, select {
     min-height: 34px !important;
     padding: 7px 11px !important;
   }
+}
+
+
+/* The welcome card belongs only to the dashboard, never the map editor. */
+#welcomeStrip[hidden] {
+  display: none !important;
 }
