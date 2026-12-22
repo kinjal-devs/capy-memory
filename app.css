@@ -4622,3 +4622,34 @@ dialog input:not([type="file"]), dialog textarea, input, textarea, select {
   background: rgba(65, 47, 30, .24) !important;
   backdrop-filter: blur(5px);
 }
+
+
+/* Mind-map topic cards: keep text readable against the warm card surfaces. */
+.node {
+  background: #f3e8d7 !important;
+  color: #493629 !important;
+  border: 1px solid #d9c6ad !important;
+}
+.node .node-text,
+.node .node-text *,
+.node.root,
+.node.root .node-text,
+.node.child-1,
+.node.child-1 .node-text,
+.node.child-2,
+.node.child-2 .node-text,
+.node.child-3,
+.node.child-3 .node-text,
+.node.child-4,
+.node.child-4 .node-text {
+  color: #493629 !important;
+}
+.node:hover,
+.node.selected {
+  background: #ead9c2 !important;
+  color: #493629 !important;
+}
+.node.root {
+  background: #e8d5b8 !important;
+  border-color: #cdb28e !important;
+}
