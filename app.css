@@ -4309,3 +4309,122 @@ dialog input:not([type="file"]), dialog textarea, input, textarea, select {
 @media (prefers-reduced-motion: reduce) {
   .node, * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Mobile usability fixes: inset welcome card, visible editor actions, warm definition dialog. */
+@media (max-width: 620px) {
+  #welcomeStrip.welcome-strip {
+    width: auto !important;
+    margin: 12px 14px 0 !important;
+    padding: 16px 16px !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .editor-heading {
+    min-height: 0 !important;
+    padding: 16px 14px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .editor-heading > div:first-child {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .editor-heading p {
+    max-width: none !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .editor-actions {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .editor-menu-toggle {
+    display: none !important;
+  }
+
+  .editor-tools,
+  .editor-tools.menu-open {
+    position: static !important;
+    display: flex !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .editor-tools .tool-btn {
+    flex: 1 1 calc(50% - 7px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 9px 10px !important;
+    text-align: center !important;
+    white-space: normal !important;
+    font-size: 11px !important;
+  }
+
+  #definitionDialog {
+    width: calc(100vw - 32px) !important;
+    max-width: 440px !important;
+    padding: 20px !important;
+    background: #fffaf2 !important;
+    color: #49382b !important;
+    border: 1px solid #e8dccb !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 60px rgba(65,47,30,.2) !important;
+  }
+
+  #definitionDialog form {
+    background: transparent !important;
+    color: #49382b !important;
+  }
+
+  #definitionDialog .dialog-top,
+  #definitionDialog label {
+    color: #49382b !important;
+  }
+
+  #definitionDialog #definitionText {
+    display: block !important;
+    width: 100% !important;
+    min-height: 190px !important;
+    padding: 14px !important;
+    background: #fffdf8 !important;
+    color: #49382b !important;
+    border: 1px solid #e5d8c5 !important;
+    border-radius: 12px !important;
+    font: 14px/1.5 "DM Sans", sans-serif !important;
+    color-scheme: light !important;
+  }
+
+  #definitionDialog #definitionText::placeholder {
+    color: #9a8774 !important;
+    opacity: 1 !important;
+  }
+
+  #definitionDialog .dialog-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+  }
+
+  #definitionDialog .dialog-actions button {
+    min-height: 40px !important;
+  }
+}
