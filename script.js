@@ -904,7 +904,13 @@ import {
         n = makeNode(value, parentId);
       current().nodes[n.id] = n;
       p.children.push(n.id);
-      p.collapsed = depth(parentId) === 1;
+      // Keep the new branch visible: expand its parent and every ancestor.
+      p.collapsed = false;
+      let ancestor = p.parent ? get(p.parent) : null;
+      while (ancestor) {
+        ancestor.collapsed = false;
+        ancestor = ancestor.parent ? get(ancestor.parent) : null;
+      }
       selectedId = n.id;
     }
     $('nodeDialog').close();
