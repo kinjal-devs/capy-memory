@@ -255,3 +255,18 @@ input, textarea, select, option {
 #welcomeStrip[hidden] {
   display: none !important;
 }
+
+
+/* Compact the dashboard's Take it slow welcome card without changing other cards. */
+#welcomeStrip.welcome-strip {
+  min-height: 112px !important;
+  padding: 16px 20px !important;
+}
+
+@media (max-width: 620px) {
+  #welcomeStrip.welcome-strip {
+    min-height: 104px !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+  }
+}
