@@ -4584,3 +4584,41 @@ dialog input:not([type="file"]), dialog textarea, input, textarea, select {
 #welcomeStrip[hidden] {
   display: none !important;
 }
+
+
+/* Warm theme for the add-topic / add-branch popup on the mind-map editor. */
+#nodeDialog,
+#definitionDialog {
+  background: #fffaf2 !important;
+  color: #493629 !important;
+  border: 1px solid #e8d8c2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 60px rgba(65, 47, 30, .22) !important;
+}
+#nodeDialog form,
+#definitionDialog form {
+  background: #fffaf2 !important;
+  color: #493629 !important;
+}
+#nodeDialog h2,
+#nodeDialog label,
+#definitionDialog h2,
+#definitionDialog label {
+  color: #493629 !important;
+}
+#nodeDialog input,
+#definitionDialog textarea {
+  background: #fffdf8 !important;
+  color: #493629 !important;
+  border: 1px solid #e5d8c5 !important;
+  border-radius: 11px !important;
+}
+#nodeDialog input::placeholder,
+#definitionDialog textarea::placeholder {
+  color: #9b8873 !important;
+}
+#nodeDialog::backdrop,
+#definitionDialog::backdrop {
+  background: rgba(65, 47, 30, .24) !important;
+  backdrop-filter: blur(5px);
+}
